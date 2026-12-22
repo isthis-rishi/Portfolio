@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #171918;
+  --bg-secondary: #202421;
+  --bg-card: #252B27;
+  --text-primary: #F1F2EB;
+  --text-secondary: #A8ADA5;
+  --accent-lime: #C5E86C;
+  --accent-lime-contrast: #171918;
+  --muted-green: #747E70;
+  --border-color: #303B35;
+  --nav-scrolled: rgba(23, 25, 24, 0.88);
+  --grid-dot: rgba(197, 232, 108, 0.14);
+  --grid-line: rgba(48, 59, 53, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #F2F2E9;
+  --bg-secondary: #E8EAE0;
+  --bg-card: #FFFFFF;
+  --text-primary: #20231F;
+  --text-secondary: #696E63;
+  --accent-lime: #718D36;
+  --accent-lime-contrast: #FFFFFF;
+  --muted-green: #8B9483;
+  --border-color: #D9DDD0;
+  --nav-scrolled: rgba(242, 242, 233, 0.88);
+  --grid-dot: rgba(113, 141, 54, 0.2);
+  --grid-line: rgba(217, 221, 208, 0.7);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    transition: background-color 0.28s ease, color 0.28s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--accent-lime-contrast);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Architectural dot & hair-line background patterns */
+.bg-arch-dots {
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Animated lime underline for links */
+.lime-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lime-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-lime);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lime-underline:hover::after,
+.lime-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Focus outline for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 3px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-green);
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
