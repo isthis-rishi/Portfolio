@@ -3,7 +3,7 @@
 
 export const PROFILE = {
   name: 'Rishi Kumar',
-  brand: 'RISHI K.',
+  brand: 'RISHI',
   greeting: "HELLO, I'M RISHI KUMAR",
   roles: ['FULL STACK DEVELOPER', 'BACKEND-FOCUSED ENGINEER'],
   location: 'Prayagraj, Uttar Pradesh, India',
