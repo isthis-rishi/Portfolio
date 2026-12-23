@@ -61,7 +61,7 @@ export default function Navbar({ theme, onToggleTheme, activeSection, onNavigate
           onClick={(e) => handleNavClick(e, 'home')}
           className="group inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-[var(--text-primary)]"
         >
-          <span>{PROFILE.brand.replace('.K', '')}</span>
+          <span>{PROFILE.brand.replace('K.', '')}</span>
           <span className="text-[var(--accent-lime)]">.K</span>
           <span
             aria-hidden="true"
