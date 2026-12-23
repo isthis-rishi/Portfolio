@@ -1,6 +1,8 @@
 # Rishi Kumar — Creative Developer Portfolio
 
-A modern, editorial developer portfolio built with **React**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**. Designed around a **Graphite × Electric Lime** visual identity, it presents Rishi Kumar's profile as an MCA student, Full Stack Developer, and backend-focused engineer with interactive components, persistent dark/light theming, and data-driven content modules.
+**Live Portfolio:** [https://rishikkumar-portfolio.vercel.app/](https://rishikkumar-portfolio.vercel.app/)
+
+A modern, editorial developer portfolio built with **React**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**. Designed around a **Graphite × Electric Lime** visual identity, it presents Rishi Kumar's profile as an MCA student, Full Stack Developer, and backend-focused engineer with interactive components, persistent dark/light theming, a dedicated Projects archive page, and data-driven content modules.
 
 ---
 
@@ -70,17 +72,21 @@ Portfolio/
     ├── main.jsx                # React 18 root mount
     ├── App.jsx                 # Theme state, IntersectionObserver active nav, and page layout
     ├── index.css               # Tailwind v4 import, theme tokens, patterns, and reduced-motion rules
+    ├── assets/
+    │   └── rishi-portrait.png  # Transparent portrait cutout rendered in the About section
     ├── data/
     │   ├── profile.js          # Profile details, About cards, Focus blocks, Journey & Learning data
     │   ├── skills.js           # Categorized technical skills (01–06)
-    │   └── projects.js         # Featured projects data and links
+    │   └── projects.js         # Featured projects data, tags, Live Demo & GitHub URLs
     └── components/
         ├── Navbar.jsx          # Sticky navbar, active indicator, social links, and mobile drawer
         ├── ThemeToggle.jsx     # Animated Sun/Moon dark-light switch
         ├── Hero.jsx            # Headline, CTAs, geometric backdrop, and interactive developer terminal
-        ├── About.jsx           # Two-column narrative and 4 asymmetrical info cards
+        ├── About.jsx           # Narrative, glowing portrait cutout, and 4 uniform InfoCard boxes
         ├── Skills.jsx          # Numbered bento-style skill grid
-        ├── Projects.jsx        # Alternating project showcase, custom wireframes & preview modal
+        ├── Projects.jsx        # Home showcase (max 3 projects) with "More Projects" CTA
+        ├── ProjectsPage.jsx    # Dedicated #/projects archive page with search bar & tag filters
+        ├── ProjectVisual.jsx   # Shared ProjectVisual, ProjectActions bar, and ProjectPreviewModal
         ├── Focus.jsx           # Development approach cards (01–03)
         ├── Journey.jsx         # Sticky MCA overview and vertical career/learning timeline
         ├── Learning.jsx        # Active exploration queue distinct from core skills
@@ -104,11 +110,12 @@ Portfolio/
 - `App.jsx` registers an `IntersectionObserver` across the six main navigation anchors (`home`, `about`, `skills`, `projects`, `journey`, `contact`).
 - It compares visible intersection ratios and passes `activeSection` to `Navbar.jsx`, which animates the active lime underline using Framer Motion's `layoutId="nav-active-indicator"`.
 
-### 3. Data-Driven Content Layer
+### 3. Hash Routing (`#/projects`) & Data-Driven Content Layer
+- Navigating via the **More Projects** CTA or `#/projects` switches to `ProjectsPage.jsx` while keeping `Navbar` and `Footer` consistent; `hashchange` listeners preserve browser Back/Forward history and section navigation back to the portfolio.
 - Content is decoupled from presentation inside `src/data/`:
   - `src/data/profile.js`: Personal info, social/resume links, `ABOUT_CARDS`, `DEVELOPMENT_FOCUS`, `JOURNEY_MILESTONES`, and `LEARNING_ITEMS`.
   - `src/data/skills.js`: `SKILL_CATEGORIES` (`01`–`06`).
-  - `src/data/projects.js`: `PROJECTS` (`01`–`04`).
+  - `src/data/projects.js`: `PROJECTS` (`01`–`04`), including `tags`, `stack`, `liveUrl`, and `githubUrl`.
 
 ---
 
@@ -123,13 +130,14 @@ Portfolio/
    - Right column: An interactive developer terminal (`rishi@dev-workspace:~`) surrounded by rotating SVG geometry and floating code tags. Visitors can type commands or click quick chips (`whoami`, `stack`, `focus`, `projects`, `help`, `clear`).
 
 3. **About (`About.jsx`)**
-   - Editorial narrative paired with an asymmetrical stack of four info cards: `EDUCATION`, `LOCATION`, `FOCUS`, and `INTERESTS`.
+   - Editorial narrative paired with a compact portrait card (`rishi-portrait.png`) featuring an image-only Electric Lime glow and four uniform-sized `InfoCard` boxes (`EDUCATION`, `LOCATION`, `FOCUS`, `INTERESTS`).
 
 4. **Technical Skills (`Skills.jsx`)**
    - Six numbered categories (`01` Programming Languages, `02` Frontend, `03` Backend, `04` Databases, `05` Core Concepts, `06` Tools) with monochrome icons and hover-animated technology tags (without invented skill percentages).
 
-5. **Featured Projects (`Projects.jsx`)**
-   - Alternating image/text layout with oversized numbers (`01`–`04`), custom-built architectural SVG/HTML preview frames (`ProjectVisual`) that zoom on hover, lime-accented technology tags, and an **Inspect Preview** modal (`Escape` or backdrop click to close).
+5. **Featured Projects & Projects Archive (`Projects.jsx`, `ProjectsPage.jsx`, `ProjectVisual.jsx`)**
+   - **Home Showcase (`Projects.jsx`)**: Displays up to **3 projects** in an alternating layout with custom architectural previews (`ProjectVisual`), **Inspect Preview** modal (`Escape` or backdrop click to close), a uniform two-slot **Live Demo** / **GitHub** action bar (`ProjectActions`), and a **More Projects** CTA linking to `#/projects`.
+   - **Projects Archive (`ProjectsPage.jsx`)**: Dedicated Projects-only page featuring a live search bar, interactive tag filter pills (`All` + per-project relevant tags), result count, and reset filters action.
 
 6. **Development Approach (`Focus.jsx`)**
    - Three numbered pillars (`01 — FULL STACK DEVELOPMENT`, `02 — BACKEND ENGINEERING`, `03 — PROBLEM SOLVING`).
